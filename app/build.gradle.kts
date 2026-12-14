@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.gson)
     implementation(libs.kserialization)
+    implementation(libs.coil)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
