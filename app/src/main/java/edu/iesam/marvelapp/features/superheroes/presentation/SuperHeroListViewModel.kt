@@ -1,6 +1,5 @@
 package edu.iesam.marvelapp.features.superheroes.presentation
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -20,7 +19,6 @@ class SuperHeroListViewModel(private val getSuperheroesUseCase: GetSuperheroesUs
     fun loadSuperheroes() {
         //GlobalScope: No usar. Corutina que no dependa del view model ni del ciclo de vida de la pantalla, es global
         //viewModelScope Se asocia al wiewModel, mueren con la pantalla. viewModelScope.launch ya crea un hilo
-        Log.d("@dev-thread","Main:1")
         viewModelScope.launch {
             //        1.Mostramos el loading.
             _uiState.value = UiState(isLoading = true)
@@ -28,9 +26,7 @@ class SuperHeroListViewModel(private val getSuperheroesUseCase: GetSuperheroesUs
 //        2.Mostramos Datos
             val superheroes = getSuperheroesUseCase()
             _uiState.value = UiState(superheroes = superheroes)
-            Log.d("@dev-thread","Thread")
         }
-        Log.d("@dev-thread","Main:2")
     }
 
     fun loadSuperhero() {}
