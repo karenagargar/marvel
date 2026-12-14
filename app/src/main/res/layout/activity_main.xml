@@ -6,19 +6,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
-<!--    Elementos-->
-
-
-    <include
-        android:id="@+id/superhero_layout"
-        layout="@layout/view_superhero_item" />
+    <!--    Elementos-->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/superhero_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/view_superhero_item" />
 
     <!--    Loading-->
 
 
     <!--    Vista de error -->
 
-    <include
-        android:id="@+id/layout_error"
-        layout="@layout/view_error" />
+    <!--    <include-->
+    <!--        android:id="@+id/layout_error"-->
+    <!--        layout="@layout/view_error" />-->
 </FrameLayout>

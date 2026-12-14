@@ -1,19 +1,13 @@
 package edu.iesam.marvelapp
 
 import android.os.Bundle
-import android.os.PersistableBundle
 import android.util.Log
-import android.widget.EditText
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.addTextChangedListener
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
-import edu.iesam.marvelapp.core.serialization.KotlinJsonSerializer
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.GetSuperheroesUseCase
@@ -61,39 +55,37 @@ class MainActivity : AppCompatActivity() {
 
     //    Se recoge la información del viewModel
     private fun bind(uiState: SuperHeroListViewModel.UiState) {
-        if (uiState.isLoading) {
-            //show loading
-        } else {
-            //hideloading
-        }
-
-        if (uiState.hasError) {
-            //show error view
-        } else {
-            //hide error view
-        }
+        renderLoading(uiState.isLoading)
+        renderError(uiState.hasError)
 
         uiState.superheroes?.let { superHeroes ->
             if (superHeroes.isEmpty()) {
-                //muestro pantalla de listado vacío
+                renderEmptySuperHeroList()
             } else {
-                //muestro listado de superheroes
-                // mostrar la info en un RV
-                //por ahora vamos a enseñar el primero
-                renderUi(superHeroes.first())
+                renderSuperHeroList(superHeroes)
             }
 
         }
 
     }
 
-    private fun renderUi(superHero: SuperHero) {
+    private fun renderLoading(isLoading: Boolean) {
+        if (isLoading) {
+            //show loading
+        } else {
+            //hideloading
+        }
+    }
 
-        val labelNameSuperHero =
-            findViewById<ConstraintLayout>(R.id.superhero_layout).findViewById<TextView>(R.id.superhero_name)
-        labelNameSuperHero.text = superHero.name
-        val labelSlugSuperHero =
-            findViewById<ConstraintLayout>(R.id.superhero_layout).findViewById<TextView>(R.id.superhero_slug)
-        labelSlugSuperHero.text = superHero.slug
+    private fun renderError(hasError: Boolean) {
+        if (hasError) {
+            //show error view
+        } else {
+            //hide error view
+        }
+    }
+
+    private fun renderEmptySuperHeroList() {}
+    private fun renderSuperHeroList(superHero: List<SuperHero>) {
     }
 }

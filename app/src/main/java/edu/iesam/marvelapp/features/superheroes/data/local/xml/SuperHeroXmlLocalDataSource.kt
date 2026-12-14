@@ -3,9 +3,8 @@ package edu.iesam.marvelapp.features.superheroes.data.local.xml
 import android.content.Context
 import android.util.Log
 import edu.iesam.marvelapp.MainActivity
-import edu.iesam.marvelapp.R
-import edu.iesam.marvelapp.core.serialization.JsonSerializer
 import edu.iesam.marvelapp.core.cache.CacheTTL
+import edu.iesam.marvelapp.core.serialization.JsonSerializer
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 
 /**
@@ -14,22 +13,7 @@ import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
  * EL contexto nos permite acceder a la librería de sharedpreferences,
  * con el nombre y el modo de acceso como params
  */
-/*
-class SuperHeroXmlLocalDataSource(private val context: Context, private val serialization: AppSerialization) {
-    val sharedPref = context.getSharedPreferences(
-        context.getString(R.string.local_source_superhero), Context.MODE_PRIVATE)
 
-    private val gson : Gson = Gson()
-
-    public fun findAll(): List<SuperHero>{
-        val superhero = SuperHero("1","SuperWoman","super-woman","super-woman.es")
-
-        val json=serialization.toJson(superhero)
-        serialization.fromJson(json, SuperHero::class.java)
-
-        return emptyList()
-    }
-}*/
 class SuperHeroXmlLocalDataSource(
     private val context: Context,
     private val serializer: JsonSerializer<List<SuperHero>>
