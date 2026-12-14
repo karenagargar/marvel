@@ -7,12 +7,15 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.GetSuperheroesUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewModel
+import edu.iesam.marvelapp.features.superheroes.presentation.adapter.SuperHeroAdapter
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,6 +25,11 @@ class MainActivity : AppCompatActivity() {
     private val viewModel: SuperHeroListViewModel by viewModels {
         SuperHeroListViewModel.factory(useCase)
     }
+
+    //Para el recycler view: inicializamos
+    private val adapterSuperHero= SuperHeroAdapter()
+    private lateinit var rvSuperHeroes: RecyclerView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,11 +51,25 @@ class MainActivity : AppCompatActivity() {
         }
 
         Log.d("MainActivity", "OnCreate")
+        initView()
         //guardo los observadores
         initObserver()
         //ejecuto la carga que cambia el observador y ejecuta las cosas del bind
         viewModel.loadSuperheroes()
     }
+
+    private fun initView() {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)){v,insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        //Recyclerview -> 1 recojo la vista, 2 cómo se pintan, 3 qué adapter usamos
+        rvSuperHeroes = findViewById<RecyclerView>(R.id.superhero_list)
+        rvSuperHeroes.layoutManager = LinearLayoutManager(this)
+        rvSuperHeroes.adapter= adapterSuperHero
+    }
+
 
     private fun initObserver() {
         viewModel.uiState.observe(this) { uiState ->
@@ -88,6 +110,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderEmptySuperHeroList() {}
-    private fun renderSuperHeroList(superHero: List<SuperHero>) {
+    private fun renderSuperHeroList(superHeroes: List<SuperHero>) {
+        this.adapterSuperHero.submitList(superHeroes)
     }
 }
