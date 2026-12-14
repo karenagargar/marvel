@@ -17,14 +17,7 @@ import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewMo
 class MainActivity : AppCompatActivity() {
 
     //    private val viewModel : SuperHeroListViewModel by viewModels () //Cuando tenemos parametros por constructor no podemos hacer byviewmodels
-    val useCase = GetSuperheroesUseCase(
-        SuperHeroDataRepository(
-            SuperHeroXmlLocalDataSource(
-                this,
-                GsonJsonSerializer.create()
-            )
-        )
-    )
+    private lateinit var useCase: GetSuperheroesUseCase
 
     private val viewModel: SuperHeroListViewModel by viewModels {
         SuperHeroListViewModel.factory(useCase)
@@ -34,6 +27,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        useCase = GetSuperheroesUseCase(
+            SuperHeroDataRepository(
+                SuperHeroXmlLocalDataSource(
+                    this,
+                    GsonJsonSerializer.create()
+                )
+            )
+        )
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
