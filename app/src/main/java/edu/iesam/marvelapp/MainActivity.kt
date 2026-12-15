@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
+import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.GetSuperheroesUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewModel
@@ -41,7 +42,7 @@ class MainActivity : AppCompatActivity() {
                 SuperHeroXmlLocalDataSource(
                     this,
                     GsonJsonSerializer.create()
-                )
+                ), SuperHeroApiRemoteDataSource()
             )
         )
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
