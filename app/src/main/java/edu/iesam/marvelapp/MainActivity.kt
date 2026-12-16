@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
@@ -57,6 +58,9 @@ class MainActivity : AppCompatActivity() {
         initObserver()
         //ejecuto la carga que cambia el observador y ejecuta las cosas del bind
         viewModel.loadSuperheroes()
+
+        val errorApp: ErrorApp = ErrorApp.LocalData
+
     }
 
     private fun initView() {
@@ -81,7 +85,7 @@ class MainActivity : AppCompatActivity() {
     //    Se recoge la información del viewModel
     private fun bind(uiState: SuperHeroListViewModel.UiState) {
         renderLoading(uiState.isLoading)
-        renderError(uiState.hasError)
+        renderError(uiState.error)
 
         uiState.superheroes?.let { superHeroes ->
             if (superHeroes.isEmpty()) {
@@ -102,12 +106,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun renderError(hasError: Boolean) {
-        if (hasError) {
-            //show error view
-        } else {
-            //hide error view
+    private fun renderError(errorApp: ErrorApp?) {
+        errorApp?.let {
+            when(it){
+                ErrorApp.LocalData-> TODO()
+                ErrorApp.RemoteData-> TODO()
+                ErrorApp.Internet -> TODO()
+                ErrorApp.Unknown -> TODO()
+            }
         }
+
     }
 
     private fun renderEmptySuperHeroList() {}

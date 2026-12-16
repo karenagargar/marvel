@@ -23,7 +23,7 @@ class SuperHeroDataRepository(private val xmlLocalDataSource: SuperHeroXmlLocalD
 //        )
 ////        return xmlLocalDataSource.findAll()
 //    }
-    override suspend fun getAll(): List<SuperHero> {
+    override suspend fun getAll(): Result<List<SuperHero>> {
         return apiRemoteDataSource.getSuperHeroes()
     }
 

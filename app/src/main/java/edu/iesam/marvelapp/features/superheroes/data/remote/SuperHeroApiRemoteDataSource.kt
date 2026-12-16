@@ -6,10 +6,14 @@ import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 class SuperHeroApiRemoteDataSource (private val superHeroApiService: SuperHeroApiService= ApiClient.create(
     SuperHeroApiService::class.java
 )) {
-    suspend fun getSuperHeroes(): List<SuperHero>{
-        return superHeroApiService.getSuperHeroes().map {
-            it.toDomain()
+
+    //Hay que añadir Result<> porque así es como vamos a gestionar los errores
+    suspend fun getSuperHeroes(): Result<List<SuperHero>>{
+        // Opción Lambda, si no tendríamos que usar una función con parámetro safeApiCall(::otraFuncion)
+        return ApiClient.safeApiCall {
+            superHeroApiService.getSuperHeroes().map {
+                it.toDomain()
+            }
         }
-//        return emptyList()
     }
 }
